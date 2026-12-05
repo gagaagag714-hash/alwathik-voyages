@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>وكالة الوثيق للسياحة والأسفار | Alwathik Voyages Kouba</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { cairo: ['Cairo', 'sans-serif'] },
+          colors: {
+            brandTeal: '#009688',
+            brandTealDark: '#00796B',
+            brandSlate: '#37474F',
+            brandGold: '#D4AF37',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Cairo', sans-serif; scroll-behavior: smooth; }
+    .hero-bg {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.88), rgba(0, 121, 107, 0.82)),
+                  url('https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+  <!-- الشريط العلوي -->
+  <div class="bg-brandSlate text-white text-xs py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+      <div class="flex items-center gap-4">
+        <span>📍 JOLIE VUE, Kouba, Alger 16005</span>
+        <span class="hidden sm:inline">|</span>
+        <a href="mailto:alwathikvoyages@yahoo.fr" class="hidden sm:inline hover:text-teal-300">✉️ alwathikvoyages@yahoo.fr</a>
+      </div>
+      <div class="flex items-center gap-3 font-bold">
+        <a href="tel:0560030613" dir="ltr" class="text-teal-300 hover:underline">📞 0560 03 06 13</a>
+        <a href="#admin" class="bg-white/10 hover:bg-white/20 px-2.5 py-0.5 rounded text-[11px]">إدارة الوكالة</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- الهيدر والقائمة -->
+  <header class="bg-white/95 backdrop-blur sticky top-0 z-40 shadow-sm border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl overflow-hidden border-2 border-brandTeal shadow-sm bg-white flex items-center justify-center">
+          <!-- https://ibb.co/kVrH08yv-->
+          <img id="siteLogo" src="https://ibb.co/kVrH08yv" alt="وكالة الوثيق للسياحة والأسفار" class="w-full h-full object-contain p-1">
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-black text-brandSlate leading-tight">وكالة الوثيق للسياحة والأسفار</h1>
+          <p class="text-xs font-bold text-brandTeal">Alwathik Voyages • رفيقكم إلى البيت العتيق</p>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 font-bold text-sm text-slate-600">
+        <a href="#offers" class="hover:text-brandTeal transition">عروض العمرة والرحلات</a>
+        <a href="#services" class="hover:text-brandTeal transition">خدماتنا</a>
+        <a href="#booking" class="hover:text-brandTeal transition">حجز سريع</a>
+        <a href="#contact" class="hover:text-brandTeal transition">موقعنا وتواصل معنا</a>
+      </nav>
+
+      <a href="https://wa.me/213560030613" target="_blank" class="bg-brandTeal hover:bg-brandTealDark text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow transition flex items-center gap-2">
+        <span>واتساب مباشر</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- الواجهة الرئيسية (Hero) -->
+  <section class="hero-bg text-white py-20 sm:py-28 px-4">
+    <div class="max-w-5xl mx-auto text-center space-y-6">
+      <span class="inline-block bg-white/15 backdrop-blur border border-white/25 text-teal-200 text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full">
+        ✨ رفيقكم الموثوق إلى البيت العتيق والوجهات السياحية العالمية
+      </span>
+      <h2 class="text-3xl sm:text-5xl font-black leading-tight">
+        رحلتك تبدأ براحة البال مع <span class="text-teal-300">وكالة الوثيق</span>
+      </h2>
+      <p class="text-slate-200 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
+        برامج عمرة متكاملة بفنادق قريبة من الحرم، رحلات سياحية منظمة، حجز تذاكر الطيران، وملفات التأشيرات بكل احترافية ومصداقية من مقرنا بالقبة - الجزائر العاصمة.
+      </p>
+      <div class="flex flex-wrap justify-center gap-3 pt-2">
+        <a href="#offers" class="bg-brandTeal hover:bg-brandTealDark text-white font-extrabold px-7 py-3.5 rounded-xl shadow-lg transition">
+          اكتشف العروض المتاحة
+        </a>
+        <a href="#booking" class="bg-white text-brandSlate hover:bg-slate-100 font-extrabold px-7 py-3.5 rounded-xl shadow transition">
+          احجز مقعدك الآن
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم العروض الديناميكية (مرتبط بـ Google Sheets) -->
+  <section id="offers" class="py-16 px-4 max-w-7xl mx-auto">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+      <div>
+        <span class="text-brandTeal font-extrabold text-xs uppercase tracking-wider">برامجنا المختارة</span>
+        <h3 class="text-2xl sm:text-3xl font-black text-brandSlate mt-1">أحدث عروض العمرة والرحلات</h3>
+      </div>
+      <!-- أزرار الفلترة -->
+      <div class="flex flex-wrap gap-2" id="categoryFilters">
+        <button onclick="filterOffers('all')" class="filter-btn active bg-brandTeal text-white px-4 py-2 rounded-xl text-xs font-bold">الكل</button>
+        <button onclick="filterOffers('عمرة')" class="filter-btn bg-white text-slate-600 border px-4 py-2 rounded-xl text-xs font-bold hover:border-brandTeal">عمرة</button>
+        <button onclick="filterOffers('سياحة')" class="filter-btn bg-white text-slate-600 border px-4 py-2 rounded-xl text-xs font-bold hover:border-brandTeal">رحلات سياحية</button>
+        <button onclick="filterOffers('تأشيرات')" class="filter-btn bg-white text-slate-600 border px-4 py-2 rounded-xl text-xs font-bold hover:border-brandTeal">تأشيرات وتذاكر</button>
+      </div>
+    </div>
+
+    <!-- شبكة العروض -->
+    <div id="offersGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- تُحمّل العروض تلقائياً هنا -->
+    </div>
+  </section>
+
+  <!-- قسم الخدمات -->
+  <section id="services" class="bg-white py-16 px-4 border-y border-slate-100">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <h3 class="text-2xl sm:text-3xl font-black text-brandSlate">لماذا تختار وكالة الوثيق؟</h3>
+        <p class="text-slate-500 text-sm mt-2">خبرة ميدانية ومرافقة مستمرة من لحظة التسجيل حتى العودة إلى أرض الوطن.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100">
+          <div class="w-12 h-12 rounded-xl bg-teal-50 text-brandTeal flex items-center justify-center text-2xl mb-4">🕋</div>
+          <h4 class="font-extrabold text-brandSlate mb-2">عمرة بمرافقة شاملة</h4>
+          <p class="text-xs text-slate-500 leading-relaxed">فنادق مختارة بعناية في مكة والمدينة مع تأطير ديني وإداري طوال الرحلة.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100">
+          <div class="w-12 h-12 rounded-xl bg-teal-50 text-brandTeal flex items-center justify-center text-2xl mb-4">✈️</div>
+          <h4 class="font-extrabold text-brandSlate mb-2">تذاكر طيران لكل الوجهات</h4>
+          <p class="text-xs text-slate-500 leading-relaxed">حجز فوري بأفضل الأسعار على مختلف الخطوط الجوية الدولية والداخلية.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100">
+          <div class="w-12 h-12 rounded-xl bg-teal-50 text-brandTeal flex items-center justify-center text-2xl mb-4">🛂</div>
+          <h4 class="font-extrabold text-brandSlate mb-2">معالجة ملفات التأشيرات</h4>
+          <p class="text-xs text-slate-500 leading-relaxed">تحضير احترافي لملفات الفيزا السياحية، العائلية، وحجوزات الفنادق المؤكدة.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100">
+          <div class="w-12 h-12 rounded-xl bg-teal-50 text-brandTeal flex items-center justify-center text-2xl mb-4">🌍</div>
+          <h4 class="font-extrabold text-brandSlate mb-2">رحلات منظمة</h4>
+          <p class="text-xs text-slate-500 leading-relaxed">برامج سياحية عائلية وشبابية نحو تركيا، تونس، دبي، ومصر بأسعار مدروسة.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- نموذج الحجز السريع (يرسل مباشرة إلى Google Sheets + واتساب) -->
+  <section id="booking" class="py-16 px-4 max-w-4xl mx-auto">
+    <div class="bg-white rounded-3xl shadow-xl border border-slate-100 p-6 sm:p-10">
+      <div class="text-center mb-8">
+        <span class="text-brandTeal font-extrabold text-xs">تسجيل أولي مجاني</span>
+        <h3 class="text-2xl sm:text-3xl font-black text-brandSlate mt-1">احجز رحلتك أو اطلب عرض سعر</h3>
+        <p class="text-slate-500 text-xs sm:text-sm mt-2">اترك بياناتك وسيتصل بك مستشار السفر في وكالة الوثيق لتأكيد التفاصيل.</p>
+      </div>
+
+      <form onsubmit="submitBooking(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">الاسم الكامل *</label>
+          <input type="text" name="fullName" required placeholder="مثال: محمد بن علي" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brandTeal">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">رقم الهاتف (واتساب) *</label>
+          <input type="tel" name="phone" required placeholder="05XX XX XX XX" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brandTeal">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">نوع الرحلة / العرض المطلوب *</label>
+          <input type="text" id="bookingOfferInput" name="offerTitle" required placeholder="مثال: عمرة رمضان / رحلة إسطنبول" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brandTeal">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">عدد المسافرين</label>
+          <input type="number" name="passengers" min="1" value="1" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brandTeal">
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-bold text-slate-700 mb-1">ملاحظات إضافية (تاريخ السفر المفضل، نوع الغرفة...)</label>
+          <textarea name="notes" rows="2" placeholder="اكتب أي تفاصيل إضافية هنا..." class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brandTeal"></textarea>
+        </div>
+        <div class="sm:col-span-2 pt-2">
+          <button type="submit" class="w-full bg-brandTeal hover:bg-brandTealDark text-white font-black py-3.5 rounded-xl shadow-lg transition">
+            إرسال طلب الحجز الآن
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- لوحة الإدارة المحمية (#admin) -->
+  <section id="admin" class="hidden py-16 px-4 max-w-5xl mx-auto">
+    <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-2xl">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5 mb-6">
+        <div>
+          <span class="text-teal-400 text-xs font-bold">لوحة تحكم المالك (محمية بكلمة مرور السيرفر)</span>
+          <h3 class="text-xl sm:text-2xl font-black mt-1">إدارة عروض وكالة الوثيق</h3>
+        </div>
+        <button onclick="closeAdminPanel()" class="bg-white/10 hover:bg-white/20 px-4 py-2 rounded-xl text-xs font-bold">إغلاق اللوحة ✕</button>
+      </div>
+
+      <!-- نموذج إضافة عرض جديد -->
+      <form onsubmit="adminAddOffer(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8 bg-white/5 p-5 rounded-2xl">
+        <div>
+          <label class="block text-xs text-slate-300 mb-1">عنوان العرض *</label>
+          <input type="text" name="title" required placeholder="عمرة 15 يوم - فندق 5 نجوم" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white">
+        </div>
+        <div>
+          <label class="block text-xs text-slate-300 mb-1">التصنيف *</label>
+          <select name="category" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white">
+            <option value="عمرة">عمرة</option>
+            <option value="سياحة">سياحة</option>
+            <option value="تأشيرات">تأشيرات</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs text-slate-300 mb-1">السعر (دج) *</label>
+          <input type="text" name="price" required placeholder="195,000 دج" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white">
+        </div>
+        <div>
+          <label class="block text-xs text-slate-300 mb-1">المدة / تاريخ الانطلاق</label>
+          <input type="text" name="duration" placeholder="15 يوم / رحلة مباشرة" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white">
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-xs text-slate-300 mb-1">رابط الصورة المباشر (URL من imgbb)</label>
+          <input type="url" name="image" placeholder="https://i.ibb.co/..." class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white">
+        </div>
+        <div class="sm:col-span-2 lg:col-span-3">
+          <label class="block text-xs text-slate-300 mb-1">تفاصيل البرنامج (الفندق، الوجبات، النقل...)</label>
+          <input type="text" name="details" placeholder="تذكرة طيران مباشرة + تأشيرة + نقل + فطور الصباح" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white">
+        </div>
+        <div class="sm:col-span-2 lg:col-span-3">
+          <button type="submit" class="w-full bg-brandTeal hover:bg-brandTealDark text-white font-black py-3 rounded-xl transition">
+            + نشر العرض في الموقع للجميع
+          </button>
+        </div>
+      </form>
+
+      <!-- قائمة العروض الحالية للحذف -->
+      <h4 class="font-bold text-sm text-slate-300 mb-3">العروض المنشورة حالياً:</h4>
+      <div id="adminOffersList" class="space-y-2.5"></div>
+    </div>
+  </section>
+
+  <!-- الفوتر ومعلومات التواصل -->
+  <footer id="contact" class="bg-brandSlate text-white pt-14 pb-8 px-4">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 pb-10 border-b border-white/10">
+      <div>
+        <h4 class="text-lg font-black text-teal-300 mb-3">وكالة الوثيق للسياحة والأسفار</h4>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Alwathik Voyages Kouba — رفيقكم إلى البيت العتيق. نضع خبرتنا في خدمتكم لتنظيم رحلات العمرة والأسفار السياحية وحجز التذاكر بأعلى معايير الجودة والالتزام.
+        </p>
+      </div>
+      <div>
+        <h4 class="text-sm font-extrabold text-white mb-3">معلومات التواصل</h4>
+        <ul class="space-y-2 text-xs text-slate-300">
+          <li>📍 العنوان: JOLIE VUE, Kouba, Algeria, 16005</li>
+          <li>📞 الهاتف: <a href="tel:0560030613" dir="ltr" class="text-teal-300 font-bold">0560 03 06 13</a></li>
+          <li>💬 واتساب: <a href="https://wa.me/213560030613" target="_blank" dir="ltr" class="text-teal-300 font-bold">+213 560 03 06 13</a></li>
+          <li>✉️ البريد: <a href="mailto:alwathikvoyages@yahoo.fr" class="hover:underline">alwathikvoyages@yahoo.fr</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-sm font-extrabold text-white mb-3">تواصل معنا عبر منصاتنا</h4>
+        <div class="flex flex-col gap-2.5">
+          <a href="https://wa.me/213560030613" target="_blank" class="bg-brandTeal hover:bg-brandTealDark text-white text-center font-bold text-xs py-2.5 rounded-xl transition">
+            تحدث معنا عبر واتساب
+          </a>
+          <a href="https://m.me/" target="_blank" class="bg-white/10 hover:bg-white/20 text-white text-center font-bold text-xs py-2.5 rounded-xl transition">
+            Messenger: Alwathik Voyages Kouba
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="text-center text-[11px] text-slate-400 pt-6">
+      © 2026 وكالة الوثيق للسياحة والأسفار (Alwathik Voyages Kouba) - جميع الحقوق محفوظة.
+    </div>
+  </footer>
+
+  <!-- السكربت الموحد والمحمي -->
+  <script>
+    // ضع رابط Google Apps Script الخاص بوكالة الوثيق هنا
+    const AGENCY_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxPoMEqxGjRFpqEFZX-U7aQKic6lGEa3APbKYoTtW_dOBkIcHLqg73mUlA9aSWaJFZRNw/exec";
+
+    // عروض افتراضية تظهر قبل ربط الشيت أو عند عدم وجود الإنترنت
+    let allOffers = [
+      {
+        id: "demo-1",
+        title: "عمرة المولد النبوي الشريف - 15 يوم",
+        category: "عمرة",
+        price: "198,000 دج",
+        duration: "15 يوم • رحلة مباشرة",
+        details: "فندق قريب من الحرم + تأشيرة العمرة + النقل المكيف + مرافقة دائمة",
+        image: "https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: "demo-2",
+        title: "رحلة سياحية منظمة إلى إسطنبول",
+        category: "سياحة",
+        price: "115,000 دج",
+        duration: "8 أيام / 7 ليالي",
+        details: "تذكرة الطيران + فندق 4 نجوم مع فطور الصباح + جولات سياحية يومية",
+        image: "https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: "demo-3",
+        title: "ملفات التأشيرة وحجز الفنادق المؤكد",
+        category: "تأشيرات",
+        price: "حسب الوجهة",
+        duration: "معالجة سريعة",
+        details: "حجز مواعيد الفيزا + تأمين السفر + حجز فندقي وتذكرة طيران ذهاب وإياب",
+        image: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=80"
+      }
+    ];
+
+    let currentFilter = 'all';
+
+    // عرض العروض في الواجهة
+    function renderOffers() {
+      const grid = document.getElementById('offersGrid');
+      const filtered = currentFilter === 'all' ? allOffers : allOffers.filter(o => o.category === currentFilter);
+
+      grid.innerHTML = filtered.map(offer => `
+        <div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition border border-slate-100 flex flex-col">
+          <div class="relative h-52 bg-slate-200">
+            <img src="${offer.image || 'https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=900&q=80'}" alt="${offer.title}" class="w-full h-full object-cover">
+            <span class="absolute top-3 right-3 bg-brandTeal text-white text-xs font-bold px-3 py-1 rounded-full shadow">${offer.category}</span>
+            ${offer.duration ? `<span class="absolute bottom-3 right-3 bg-slate-900/80 backdrop-blur text-white text-[11px] font-bold px-3 py-1 rounded-lg">${offer.duration}</span>` : ''}
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h4 class="text-lg font-black text-brandSlate mb-2">${offer.title}</h4>
+              <p class="text-xs text-slate-500 leading-relaxed mb-4">${offer.details || ''}</p>
+            </div>
+            <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+              <div>
+                <span class="text-[11px] text-slate-400 block">ابتداءً من</span>
+                <span class="text-base font-black text-brandTeal">${offer.price}</span>
+              </div>
+              <button onclick="selectOfferForBooking('${offer.title.replace(/'/g, "\\'")}')" class="bg-brandSlate hover:bg-brandTeal text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">
+                احجز الآن
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      renderAdminList();
+    }
+
+    function filterOffers(cat) {
+      currentFilter = cat;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('bg-brandTeal', 'text-white');
+        btn.classList.add('bg-white', 'text-slate-600');
+      });
+      event.target.classList.remove('bg-white', 'text-slate-600');
+      event.target.classList.add('bg-brandTeal', 'text-white');
+      renderOffers();
+    }
+
+    function selectOfferForBooking(title) {
+      document.getElementById('bookingOfferInput').value = title;
+      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // جلب العروض الحقيقية من Google Sheets
+    async function loadOffersFromSheet() {
+      if (!AGENCY_SCRIPT_URL.startsWith("http")) return;
+      try {
+        const res = await fetch(AGENCY_SCRIPT_URL);
+        const data = await res.json();
+        if (Array.isArray(data) && data.length > 0) {
+          allOffers = data.reverse();
+          renderOffers();
+        }
+      } catch (err) {
+        console.error("خطأ في جلب العروض:", err);
+      }
+    }
+
+    // إرسال طلب حجز من الزوار
+    async function submitBooking(e) {
+      e.preventDefault();
+      const form = e.target;
+      const fullName = form.fullName.value.trim();
+      const phone = form.phone.value.trim();
+      const offerTitle = form.offerTitle.value.trim();
+      const passengers = form.passengers.value;
+      const notes = form.notes.value.trim();
+
+      if (AGENCY_SCRIPT_URL.startsWith("http")) {
+        try {
+          await fetch(AGENCY_SCRIPT_URL, {
+            method: 'POST',
+            body: JSON.stringify({
+              action: 'addBooking',
+              sheet: 'الحجوزات',
+              headers: ['التاريخ', 'الاسم', 'الهاتف', 'العرض المطلوب', 'عدد المسافرين', 'ملاحظات'],
+              row: [new Date().toLocaleString('ar-DZ'), fullName, phone, offerTitle, passengers, notes]
+            })
+          });
+        } catch (err) {}
+      }
+
+      alert("تم تسجيل طلبك بنجاح! سيتم تحويلك الآن إلى واتساب الوكالة لتأكيد الحجز.");
+      const msg = encodeURIComponent(`السلام عليكم وكالة الوثيق، أرغب في حجز:\n- العرض: ${offerTitle}\n- الاسم: ${fullName}\n- الهاتف: ${phone}\n- عدد المسافرين: ${passengers}`);
+      window.open(`https://wa.me/213560030613?text=${msg}`, '_blank');
+      form.reset();
+    }
+
+    // إدارة لوحة التحكم (#admin)
+    function checkAdminHash() {
+      const adminSec = document.getElementById('admin');
+      if (window.location.hash === '#admin') {
+        adminSec.classList.remove('hidden');
+        adminSec.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function closeAdminPanel() {
+      document.getElementById('admin').classList.add('hidden');
+      history.replaceState(null, null, ' ');
+    }
+
+    function renderAdminList() {
+      const list = document.getElementById('adminOffersList');
+      if (!list) return;
+      list.innerHTML = allOffers.map(o => `
+        <div class="flex items-center justify-between bg-slate-800 p-3 rounded-xl text-xs">
+          <div>
+            <strong class="text-white block">${o.title}</strong>
+            <span class="text-teal-400">${o.category} • ${o.price}</span>
+          </div>
+          <button onclick="adminDeleteOffer('${o.id}')" class="bg-red-500/20 hover:bg-red-500 text-red-300 hover:text-white px-3 py-1.5 rounded-lg font-bold transition">
+            حذف
+          </button>
+        </div>
+      `).join('');
+    }
+
+    async function adminAddOffer(e) {
+      e.preventDefault();
+      const pass = prompt("أدخل كلمة مرور إدارة وكالة الوثيق:");
+      if (!pass) return;
+
+      const form = e.target;
+      const newOffer = {
+        id: 'off-' + Date.now(),
+        title: form.title.value.trim(),
+        category: form.category.value,
+        price: form.price.value.trim(),
+        duration: form.duration.value.trim(),
+        details: form.details.value.trim(),
+        image: form.image.value.trim() || 'https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=900&q=80'
+      };
+
+      const res = await fetch(AGENCY_SCRIPT_URL, {
+        method: 'POST',
+        body: JSON.stringify({
+          action: 'addOffer',
+          password: pass,
+          sheet: 'العروض',
+          headers: ['id', 'title', 'category', 'price', 'duration', 'details', 'image'],
+          row: [newOffer.id, newOffer.title, newOffer.category, newOffer.price, newOffer.duration, newOffer.details, newOffer.image]
+        })
+      });
+      const result = await res.json();
+      if (result.status === 'ok') {
+        allOffers.unshift(newOffer);
+        renderOffers();
+        form.reset();
+        alert("تم نشر العرض بنجاح للجميع!");
+      } else {
+        alert("خطأ: " + (result.msg || "كلمة المرور غير صحيحة"));
+      }
+    }
+
+    async function adminDeleteOffer(id) {
+      const pass = prompt("أدخل كلمة مرور الإدارة لتأكيد حذف العرض:");
+      if (!pass) return;
+
+      const res = await fetch(AGENCY_SCRIPT_URL, {
+        method: 'POST',
+        body: JSON.stringify({ action: 'deleteOffer', password: pass, id: id })
+      });
+      const result = await res.json();
+      if (result.status === 'ok') {
+        allOffers = allOffers.filter(o => String(o.id) !== String(id));
+        renderOffers();
+        alert("تم حذف العرض بنجاح.");
+      } else {
+        alert("خطأ: " + (result.msg || "كلمة المرور غير صحيحة"));
+      }
+    }
+
+    window.addEventListener('hashchange', checkAdminHash);
+    window.addEventListener('DOMContentLoaded', () => {
+      renderOffers();
+      checkAdminHash();
+      loadOffersFromSheet();
+    });
+  </script>
+</body>
+</html>
