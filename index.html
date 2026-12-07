@@ -51,7 +51,6 @@
     <div class="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between">
       <a href="#" class="flex items-center gap-3">
         <div class="w-12 h-12 rounded-2xl overflow-hidden border-2 border-brandTeal shadow-sm bg-white flex items-center justify-center">
-          <!-- https://ibb.co/kVrH08yv-->
           <img src="https://i.ibb.co/vCrwmPBR/597947211-1524625762313235-8899578667604351974-n.jpg" class="w-full h-full object-contain p-1">
         </div>
         <div>
@@ -103,12 +102,12 @@
         <span class="text-brandTeal font-extrabold text-xs uppercase tracking-wider">برامجنا المختارة</span>
         <h3 class="text-2xl sm:text-3xl font-black text-brandSlate mt-1">أحدث عروض العمرة والرحلات</h3>
       </div>
-      <!-- أزرار الفلترة -->
+      <!-- أزرار الفلترة المصححة -->
       <div class="flex flex-wrap gap-2" id="categoryFilters">
-        <button onclick="filterOffers('all')" class="filter-btn active bg-brandTeal text-white px-4 py-2 rounded-xl text-xs font-bold">الكل</button>
-        <button onclick="filterOffers('عمرة')" class="filter-btn bg-white text-slate-600 border px-4 py-2 rounded-xl text-xs font-bold hover:border-brandTeal">عمرة</button>
-        <button onclick="filterOffers('سياحة')" class="filter-btn bg-white text-slate-600 border px-4 py-2 rounded-xl text-xs font-bold hover:border-brandTeal">رحلات سياحية</button>
-        <button onclick="filterOffers('تأشيرات')" class="filter-btn bg-white text-slate-600 border px-4 py-2 rounded-xl text-xs font-bold hover:border-brandTeal">تأشيرات وتذاكر</button>
+        <button type="button" onclick="filterOffers('all', this)" class="filter-btn active bg-brandTeal text-white px-4 py-2 rounded-xl text-xs font-bold transition">الكل</button>
+        <button type="button" onclick="filterOffers('عمرة', this)" class="filter-btn bg-white text-slate-600 border px-4 py-2 rounded-xl text-xs font-bold hover:border-brandTeal transition">عمرة</button>
+        <button type="button" onclick="filterOffers('سياحة', this)" class="filter-btn bg-white text-slate-600 border px-4 py-2 rounded-xl text-xs font-bold hover:border-brandTeal transition">رحلات سياحية</button>
+        <button type="button" onclick="filterOffers('تأشيرات', this)" class="filter-btn bg-white text-slate-600 border px-4 py-2 rounded-xl text-xs font-bold hover:border-brandTeal transition">تأشيرات وتذاكر</button>
       </div>
     </div>
 
@@ -150,7 +149,7 @@
     </div>
   </section>
 
-  <!-- نموذج الحجز السريع (يرسل مباشرة إلى Google Sheets + واتساب) -->
+  <!-- نموذج الحجز السريع -->
   <section id="booking" class="py-16 px-4 max-w-4xl mx-auto">
     <div class="bg-white rounded-3xl shadow-xl border border-slate-100 p-6 sm:p-10">
       <div class="text-center mb-8">
@@ -197,7 +196,7 @@
           <span class="text-teal-400 text-xs font-bold">لوحة تحكم المالك (محمية بكلمة مرور السيرفر)</span>
           <h3 class="text-xl sm:text-2xl font-black mt-1">إدارة عروض وكالة الوثيق</h3>
         </div>
-        <button onclick="closeAdminPanel()" class="bg-white/10 hover:bg-white/20 px-4 py-2 rounded-xl text-xs font-bold">إغلاق اللوحة ✕</button>
+        <button type="button" onclick="closeAdminPanel()" class="bg-white/10 hover:bg-white/20 px-4 py-2 rounded-xl text-xs font-bold">إغلاق اللوحة ✕</button>
       </div>
 
       <!-- نموذج إضافة عرض جديد -->
@@ -280,10 +279,8 @@
 
   <!-- السكربت الموحد والمحمي -->
   <script>
-    // ضع رابط Google Apps Script الخاص بوكالة الوثيق هنا
     const AGENCY_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxPoMEqxGjRFpqEFZX-U7aQKic6lGEa3APbKYoTtW_dOBkIcHLqg73mUlA9aSWaJFZRNw/exec";
 
-    // عروض افتراضية تظهر قبل ربط الشيت أو عند عدم وجود الإنترنت
     let allOffers = [
       {
         id: "demo-1",
@@ -316,10 +313,22 @@
 
     let currentFilter = 'all';
 
-    // عرض العروض في الواجهة
     function renderOffers() {
       const grid = document.getElementById('offersGrid');
-      const filtered = currentFilter === 'all' ? allOffers : allOffers.filter(o => o.category === currentFilter);
+      const filtered = currentFilter === 'all'
+        ? allOffers
+        : allOffers.filter(o => String(o.category || '').trim() === currentFilter.trim());
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-12 bg-white rounded-3xl border border-slate-100">
+            <p class="text-slate-500 font-bold text-sm">لا توجد عروض منشورة في هذا القسم حالياً.</p>
+            <button type="button" onclick="filterOffers('all', document.querySelector('#categoryFilters button'))" class="mt-3 text-brandTeal text-xs font-extrabold underline">عرض جميع البرامج</button>
+          </div>
+        `;
+        renderAdminList();
+        return;
+      }
 
       grid.innerHTML = filtered.map(offer => `
         <div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition border border-slate-100 flex flex-col">
@@ -338,7 +347,7 @@
                 <span class="text-[11px] text-slate-400 block">ابتداءً من</span>
                 <span class="text-base font-black text-brandTeal">${offer.price}</span>
               </div>
-              <button onclick="selectOfferForBooking('${offer.title.replace(/'/g, "\\'")}')" class="bg-brandSlate hover:bg-brandTeal text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">
+              <button type="button" onclick="selectOfferForBooking('${String(offer.title).replace(/'/g, "\\'")}')" class="bg-brandSlate hover:bg-brandTeal text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">
                 احجز الآن
               </button>
             </div>
@@ -349,14 +358,16 @@
       renderAdminList();
     }
 
-    function filterOffers(cat) {
+    function filterOffers(cat, btnEl) {
       currentFilter = cat;
       document.querySelectorAll('.filter-btn').forEach(btn => {
         btn.classList.remove('bg-brandTeal', 'text-white');
         btn.classList.add('bg-white', 'text-slate-600');
       });
-      event.target.classList.remove('bg-white', 'text-slate-600');
-      event.target.classList.add('bg-brandTeal', 'text-white');
+      if (btnEl) {
+        btnEl.classList.remove('bg-white', 'text-slate-600');
+        btnEl.classList.add('bg-brandTeal', 'text-white');
+      }
       renderOffers();
     }
 
@@ -365,14 +376,14 @@
       document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
     }
 
-    // جلب العروض الحقيقية من Google Sheets
     async function loadOffersFromSheet() {
       if (!AGENCY_SCRIPT_URL.startsWith("http")) return;
       try {
         const res = await fetch(AGENCY_SCRIPT_URL);
         const data = await res.json();
-        if (Array.isArray(data) && data.length > 0) {
-          allOffers = data.reverse();
+        const list = Array.isArray(data) ? data : (data.offers || []);
+        if (list.length > 0) {
+          allOffers = list.reverse();
           renderOffers();
         }
       } catch (err) {
@@ -380,7 +391,6 @@
       }
     }
 
-    // إرسال طلب حجز من الزوار
     async function submitBooking(e) {
       e.preventDefault();
       const form = e.target;
@@ -410,7 +420,6 @@
       form.reset();
     }
 
-    // إدارة لوحة التحكم (#admin)
     function checkAdminHash() {
       const adminSec = document.getElementById('admin');
       if (window.location.hash === '#admin') {
@@ -433,7 +442,7 @@
             <strong class="text-white block">${o.title}</strong>
             <span class="text-teal-400">${o.category} • ${o.price}</span>
           </div>
-          <button onclick="adminDeleteOffer('${o.id}')" class="bg-red-500/20 hover:bg-red-500 text-red-300 hover:text-white px-3 py-1.5 rounded-lg font-bold transition">
+          <button type="button" onclick="adminDeleteOffer('${o.id}')" class="bg-red-500/20 hover:bg-red-500 text-red-300 hover:text-white px-3 py-1.5 rounded-lg font-bold transition">
             حذف
           </button>
         </div>
