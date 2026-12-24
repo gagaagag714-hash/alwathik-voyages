@@ -7,12 +7,16 @@
   <link rel="icon" type="image/jpeg" href="https://i.ibb.co/vCrwmPBR/597947211-1524625762313235-8899578667604351974-n.jpg">
   <link rel="apple-touch-icon" href="https://i.ibb.co/vCrwmPBR/597947211-1524625762313235-8899578667604351974-n.jpg">
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: { cairo: ['Cairo', 'sans-serif'] },
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            display: ['Oswald', 'Cairo', 'sans-serif'],
+          },
           colors: {
             brandTeal: '#009688',
             brandTealDark: '#00796B',
@@ -24,10 +28,42 @@
     }
   </script>
   <style>
-    body { font-family: 'Cairo', sans-serif; scroll-behavior: smooth; }
-    .hero-bg {
-      background: linear-gradient(135deg, rgba(15, 23, 42, 0.88), rgba(0, 121, 107, 0.82)),
-                  url('https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    body { font-family: 'Cairo', sans-serif; scroll-behavior: smooth; overflow-x: hidden; }
+
+    /* الخلفية المتغيرة مع انتقال ناعم */
+    #orbitalBg {
+      transition: background-image 0.8s ease-in-out;
+    }
+
+    /* العنوان العملاق في خلفية الهيرو */
+    .giant-hero-text {
+      font-family: 'Oswald', 'Cairo', sans-serif;
+      font-size: clamp(3rem, 11vw, 9.5rem);
+      line-height: 0.92;
+      letter-spacing: 0.02em;
+      color: rgba(255, 255, 255, 0.18);
+      user-select: none;
+    }
+
+    /* حلقات أداة التبديل الدائرية (Orbital Switcher) */
+    .orbit-ring {
+      border: 1px dashed rgba(255, 255, 255, 0.25);
+    }
+    .orbit-dot {
+      transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .orbit-dot.active {
+      transform: scale(1.22);
+      border-color: #D4AF37;
+      box-shadow: 0 0 0 5px rgba(212, 175, 55, 0.25), 0 18px 35px rgba(0, 0, 0, 0.45);
+    }
+
+    /* شريط البحث الزجاجي العائم */
+    .glass-search {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
     }
   </style>
 </head>
@@ -43,7 +79,11 @@
       </div>
       <div class="flex items-center gap-3 font-bold">
         <a href="tel:0560030613" dir="ltr" class="text-teal-300 hover:underline">📞 0560 03 06 13</a>
-        <a href="#admin" class="bg-white/10 hover:bg-white/20 px-2.5 py-0.5 rounded text-[11px]">إدارة الوكالة</a>
+        <!-- زر تغيير اللغة (عربي / إنجليزي) -->
+        <button type="button" onclick="toggleLanguage()" id="langToggleBtn" class="bg-brandGold/90 hover:bg-brandGold text-slate-950 px-2.5 py-0.5 rounded text-[11px] font-black transition">
+          EN
+        </button>
+        <a href="#admin" class="bg-white/10 hover:bg-white/20 px-2.5 py-0.5 rounded text-[11px]" data-i18n="adminBtn">إدارة الوكالة</a>
       </div>
     </div>
   </div>
@@ -52,48 +92,118 @@
   <header class="bg-white/95 backdrop-blur sticky top-0 z-40 shadow-sm border-b border-slate-100">
     <div class="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between">
       <a href="#" class="flex items-center gap-3">
-        <div class="w-12 h-12 rounded-2xl overflow-hidden border-2 border-brandTeal shadow-sm bg-white flex items-center justify-center">
-          <img src="https://i.ibb.co/vCrwmPBR/597947211-1524625762313235-8899578667604351974-n.jpg" class="w-full h-full object-contain p-1">
+        <div class="w-12 h-12 rounded-2xl overflow-hidden border-2 border-brandTeal shadow-sm bg-white flex items-center justify-center shrink-0">
+          <img src="https://i.ibb.co/vCrwmPBR/597947211-1524625762313235-8899578667604351974-n.jpg" class="w-full h-full object-contain p-1" alt="Alwathik Voyages">
         </div>
         <div>
-          <h1 class="text-lg sm:text-xl font-black text-brandSlate leading-tight">وكالة الوثيق للسياحة والأسفار</h1>
-          <p class="text-xs font-bold text-brandTeal">Alwathik Voyages • رفيقكم إلى البيت العتيق</p>
+          <h1 class="text-base sm:text-xl font-black text-brandSlate leading-tight" data-i18n="brandName">وكالة الوثيق للسياحة والأسفار</h1>
+          <p class="text-[11px] sm:text-xs font-bold text-brandTeal" data-i18n="brandTagline">Alwathik Voyages • رفيقكم إلى البيت العتيق</p>
         </div>
       </a>
 
       <nav class="hidden md:flex items-center gap-6 font-bold text-sm text-slate-600">
-        <a href="#offers" class="hover:text-brandTeal transition">عروض العمرة والرحلات</a>
-        <a href="#services" class="hover:text-brandTeal transition">خدماتنا</a>
-        <a href="#booking" class="hover:text-brandTeal transition">حجز سريع</a>
-        <a href="#contact" class="hover:text-brandTeal transition">موقعنا وتواصل معنا</a>
+        <a href="#offers" class="hover:text-brandTeal transition" data-i18n="navOffers">عروض العمرة والرحلات</a>
+        <a href="#services" class="hover:text-brandTeal transition" data-i18n="navServices">خدماتنا</a>
+        <a href="#booking" class="hover:text-brandTeal transition" data-i18n="navBooking">حجز سريع</a>
+        <a href="#contact" class="hover:text-brandTeal transition" data-i18n="navContact">موقعنا وتواصل معنا</a>
       </nav>
 
       <a href="https://wa.me/213560030613" target="_blank" class="bg-brandTeal hover:bg-brandTealDark text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow transition flex items-center gap-2">
-        <span>واتساب مباشر</span>
+        <i class="ph-fill ph-whatsapp-logo text-base"></i>
+        <span data-i18n="whatsappBtn">واتساب مباشر</span>
       </a>
     </div>
   </header>
 
-  <!-- الواجهة الرئيسية (Hero) -->
-  <section class="hero-bg text-white py-20 sm:py-28 px-4">
-    <div class="max-w-5xl mx-auto text-center space-y-6">
-      <span class="inline-block bg-white/15 backdrop-blur border border-white/25 text-teal-200 text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full">
-        ✨ رفيقكم الموثوق إلى البيت العتيق والوجهات السياحية العالمية
-      </span>
-      <h2 class="text-3xl sm:text-5xl font-black leading-tight">
-        رحلتك تبدأ براحة البال مع <span class="text-teal-300">وكالة الوثيق</span>
-      </h2>
-      <p class="text-slate-200 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
-        برامج عمرة متكاملة بفنادق قريبة من الحرم، رحلات سياحية منظمة، حجز تذاكر الطيران، وملفات التأشيرات بكل احترافية ومصداقية من مقرنا بالقبة - الجزائر العاصمة.
-      </p>
-      <div class="flex flex-wrap justify-center gap-3 pt-2">
-        <a href="#offers" class="bg-brandTeal hover:bg-brandTealDark text-white font-extrabold px-7 py-3.5 rounded-xl shadow-lg transition">
-          اكتشف العروض المتاحة
-        </a>
-        <a href="#booking" class="bg-white text-brandSlate hover:bg-slate-100 font-extrabold px-7 py-3.5 rounded-xl shadow transition">
-          احجز مقعدك الآن
-        </a>
+  <!-- ================================================================= -->
+  <!-- الواجهة الجديدة: Layered Hero + Orbital Switcher + شريط بحث عائم  -->
+  <!-- ================================================================= -->
+  <section class="relative min-h-[82vh] bg-slate-950 text-white flex flex-col justify-between overflow-hidden px-4 pt-12 pb-8">
+    <!-- خلفية متغيرة -->
+    <div id="orbitalBg" class="absolute inset-0 bg-cover bg-center scale-105 opacity-75"></div>
+    <div class="absolute inset-0" style="background: linear-gradient(125deg, rgba(15, 23, 42, 0.88) 0%, rgba(0, 121, 107, 0.55) 55%, rgba(15, 23, 42, 0.85) 100%);"></div>
+
+    <!-- العنوان العملاق في الخلفية -->
+    <div class="absolute inset-x-0 top-10 sm:top-14 text-center pointer-events-none z-0 overflow-hidden">
+      <div id="giantBgText" class="giant-hero-text uppercase">UMRAH & TRAVEL</div>
+    </div>
+
+    <!-- محتوى الهيرو الرئيسي + الدوائر الجانبية -->
+    <div class="relative z-10 max-w-7xl mx-auto w-full flex-1 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center py-6">
+      <!-- تفاصيل الوجهة النشطة -->
+      <div class="lg:col-span-7 space-y-5 text-center lg:text-start">
+        <span id="orbitalBadge" class="inline-flex items-center gap-2 bg-white/15 backdrop-blur border border-brandGold/40 text-amber-200 text-xs font-bold px-4 py-1.5 rounded-full">
+          ✨ 01 / 03 • مكة والمدينة
+        </span>
+        <h2 id="orbitalTitle" class="text-3xl sm:text-5xl xl:text-6xl font-black leading-tight text-white">
+          مكة والمدينة المنورة
+        </h2>
+        <p id="orbitalDesc" class="text-slate-100 max-w-xl mx-auto lg:mx-0 text-sm sm:text-base leading-relaxed">
+          برامج عمرة متكاملة بفنادق قريبة من الحرمين الشريفين مع مرافقة دينية وإدارية طوال الرحلة.
+        </p>
+        <div class="flex flex-wrap justify-center lg:justify-start gap-3 pt-2">
+          <button type="button" id="orbitalWaBtn" class="bg-brandTeal hover:bg-brandTealDark text-white font-extrabold px-7 py-3.5 rounded-xl shadow-lg transition flex items-center gap-2 text-sm">
+            <i class="ph-fill ph-whatsapp-logo text-lg"></i>
+            <span data-i18n="bookViaWa">احجز عبر واتساب</span>
+          </button>
+          <a href="#offers" class="bg-white/15 hover:bg-white/25 backdrop-blur border border-white/30 text-white font-bold px-6 py-3.5 rounded-xl transition text-sm" data-i18n="exploreOffers">
+            تصفح كل العروض
+          </a>
+        </div>
       </div>
+
+      <!-- أداة التبديل الدائرية (Orbital Switcher) -->
+      <div class="lg:col-span-5 flex flex-col items-center justify-center">
+        <div class="relative w-72 h-72 sm:w-80 sm:h-80 flex items-center justify-center">
+          <div class="orbit-ring absolute inset-0 rounded-full"></div>
+          <div class="orbit-ring absolute inset-7 rounded-full opacity-60"></div>
+
+          <!-- الصورة الرئيسية داخل المدار -->
+          <div class="w-40 h-40 sm:w-44 sm:h-44 rounded-full overflow-hidden border-4 border-brandGold shadow-2xl z-10">
+            <img id="orbitalMainImg" src="" alt="الوجهة المختارة" class="w-full h-full object-cover transition-all duration-500">
+          </div>
+
+          <!-- الدوائر الثلاث القابلة للنقر -->
+          <div id="orbitalDots" class="absolute inset-0 z-20"></div>
+        </div>
+        <p class="text-[11px] font-bold text-white/75 tracking-wider uppercase mt-3" data-i18n="orbitHint">
+          اضغط على أي وجهة للتبديل
+        </p>
+      </div>
+    </div>
+
+    <!-- شريط البحث السريع العائم (Floating Glass Search Bar) -->
+    <div class="relative z-20 max-w-5xl mx-auto w-full mt-4">
+      <form onsubmit="handleQuickHeroSearch(event)" class="glass-search rounded-2xl p-2.5 sm:p-3 shadow-2xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 items-center text-slate-800">
+        <div class="px-3 py-1.5 border-b sm:border-b-0 sm:border-e border-slate-200">
+          <label class="block text-[10px] font-bold text-slate-400" data-i18n="searchDest">الوجهة</label>
+          <select id="heroSearchDest" class="w-full bg-transparent text-xs font-bold focus:outline-none">
+            <option value="تمنراست وتاغيت">تمنراست وتاغيت</option>
+            <option value="مكة والمدينة">مكة والمدينة</option>
+            <option value="تركيا">تركيا</option>
+          </select>
+        </div>
+        <div class="px-3 py-1.5 border-b sm:border-b-0 lg:border-e border-slate-200">
+          <label class="block text-[10px] font-bold text-slate-400" data-i18n="searchDate">تاريخ السفر</label>
+          <input type="date" id="heroSearchDate" class="w-full bg-transparent text-xs font-bold focus:outline-none">
+        </div>
+        <div class="px-3 py-1.5 border-b sm:border-b-0 sm:border-e border-slate-200">
+          <label class="block text-[10px] font-bold text-slate-400" data-i18n="searchGuests">عدد المسافرين</label>
+          <input type="number" id="heroSearchGuests" min="1" value="1" class="w-full bg-transparent text-xs font-bold focus:outline-none">
+        </div>
+        <div class="px-3 py-1.5 border-b sm:border-b-0 border-slate-200">
+          <label class="block text-[10px] font-bold text-slate-400" data-i18n="searchType">نوع الرحلة</label>
+          <select id="heroSearchType" class="w-full bg-transparent text-xs font-bold focus:outline-none">
+            <option value="باقة متكاملة">باقة متكاملة</option>
+            <option value="تذكرة طيران">تذكرة طيران</option>
+            <option value="فندق فقط">فندق فقط</option>
+          </select>
+        </div>
+        <button type="submit" class="bg-brandSlate hover:bg-brandTeal text-white font-black text-xs py-3.5 px-5 rounded-xl transition flex items-center justify-center gap-2">
+          <i class="ph-bold ph-magnifying-glass"></i>
+          <span data-i18n="searchBtn">اطلب عرض سعر</span>
+        </button>
+      </form>
     </div>
   </section>
 
@@ -101,51 +211,49 @@
   <section id="offers" class="py-16 px-4 max-w-7xl mx-auto">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
       <div>
-        <span class="text-brandTeal font-extrabold text-xs uppercase tracking-wider">برامجنا المختارة</span>
-        <h3 class="text-2xl sm:text-3xl font-black text-brandSlate mt-1">أحدث عروض العمرة والرحلات</h3>
+        <span class="text-brandTeal font-extrabold text-xs uppercase tracking-wider" data-i18n="offersSub">برامجنا المختارة</span>
+        <h3 class="text-2xl sm:text-3xl font-black text-brandSlate mt-1" data-i18n="offersTitle">أحدث عروض العمرة والرحلات</h3>
       </div>
-      <!-- أزرار الفلترة المصححة -->
+      <!-- أزرار الفلترة -->
       <div class="flex flex-wrap gap-2" id="categoryFilters">
-        <button type="button" onclick="filterOffers('all', this)" class="filter-btn active bg-brandTeal text-white px-4 py-2 rounded-xl text-xs font-bold transition">الكل</button>
-        <button type="button" onclick="filterOffers('عمرة', this)" class="filter-btn bg-white text-slate-600 border px-4 py-2 rounded-xl text-xs font-bold hover:border-brandTeal transition">عمرة</button>
-        <button type="button" onclick="filterOffers('سياحة', this)" class="filter-btn bg-white text-slate-600 border px-4 py-2 rounded-xl text-xs font-bold hover:border-brandTeal transition">رحلات سياحية</button>
-        <button type="button" onclick="filterOffers('تأشيرات', this)" class="filter-btn bg-white text-slate-600 border px-4 py-2 rounded-xl text-xs font-bold hover:border-brandTeal transition">تأشيرات وتذاكر</button>
+        <button type="button" onclick="filterOffers('all', this)" class="filter-btn active bg-brandTeal text-white px-4 py-2 rounded-xl text-xs font-bold transition" data-i18n="filterAll">الكل</button>
+        <button type="button" onclick="filterOffers('عمرة', this)" class="filter-btn bg-white text-slate-600 border px-4 py-2 rounded-xl text-xs font-bold hover:border-brandTeal transition" data-i18n="filterUmrah">عمرة</button>
+        <button type="button" onclick="filterOffers('سياحة', this)" class="filter-btn bg-white text-slate-600 border px-4 py-2 rounded-xl text-xs font-bold hover:border-brandTeal transition" data-i18n="filterTour">رحلات سياحية</button>
+        <button type="button" onclick="filterOffers('تأشيرات', this)" class="filter-btn bg-white text-slate-600 border px-4 py-2 rounded-xl text-xs font-bold hover:border-brandTeal transition" data-i18n="filterVisa">تأشيرات وتذاكر</button>
       </div>
     </div>
 
     <!-- شبكة العروض -->
-    <div id="offersGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      <!-- تُحمّل العروض تلقائياً هنا -->
-    </div>
+    <div id="offersGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
   </section>
 
   <!-- قسم الخدمات -->
   <section id="services" class="bg-white py-16 px-4 border-y border-slate-100">
     <div class="max-w-7xl mx-auto">
       <div class="text-center max-w-2xl mx-auto mb-12">
-        <h3 class="text-2xl sm:text-3xl font-black text-brandSlate">لماذا تختار وكالة الوثيق؟</h3>
-        <p class="text-slate-500 text-sm mt-2">خبرة ميدانية ومرافقة مستمرة من لحظة التسجيل حتى العودة إلى أرض الوطن.</p>
+        <h3 class="text-2xl sm:text-3xl font-black text-brandSlate" data-i18n="whyTitle">لماذا تختار وكالة الوثيق؟</h3>
+        <p class="text-slate-500 text-sm mt-2" data-i18n="whyDesc">خبرة ميدانية ومرافقة مستمرة من لحظة التسجيل حتى العودة إلى أرض الوطن.</p>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100">
           <div class="w-12 h-12 rounded-xl bg-teal-50 text-brandTeal flex items-center justify-center text-2xl mb-4">🕋</div>
-          <h4 class="font-extrabold text-brandSlate mb-2">عمرة بمرافقة شاملة</h4>
-          <p class="text-xs text-slate-500 leading-relaxed">فنادق مختارة بعناية في مكة والمدينة مع تأطير ديني وإداري طوال الرحلة.</p>
+          <h4 class="font-extrabold text-brandSlate mb-2" data-i18n="srv1Title">عمرة بمرافقة شاملة</h4>
+          <p class="text-xs text-slate-500 leading-relaxed" data-i18n="srv1Desc">فنادق مختارة بعناية في مكة والمدينة مع تأطير ديني وإداري طوال الرحلة.</p>
         </div>
         <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100">
-          <div class="w-12 h-12 rounded-xl bg-teal-50 text-brandTeal flex items-center justify-center text-2xl mb-4">✈️</div>
-          <h4 class="font-extrabold text-brandSlate mb-2">تذاكر طيران لكل الوجهات</h4>
-          <p class="text-xs text-slate-500 leading-relaxed">حجز فوري بأفضل الأسعار على مختلف الخطوط الجوية الدولية والداخلية.</p>
+          <div class="w-12 h-12 rounded-xl bg-teal-50 text-brandTeal flex items-center justify-center text-2xl mb-4">🏜️</div>
+          <h4 class="font-extrabold text-brandSlate mb-2" data-i18n="srv2Title">سياحة صحراوية (تمنراست وتاغيت)</h4>
+          <p class="text-xs text-slate-500 leading-relaxed" data-i18n="srv2Desc">برامج استكشافية منظمة في صحراء الجزائر الساحرة مع إقامة ومواصلات مريحة.</p>
         </div>
         <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100">
           <div class="w-12 h-12 rounded-xl bg-teal-50 text-brandTeal flex items-center justify-center text-2xl mb-4">🛂</div>
-          <h4 class="font-extrabold text-brandSlate mb-2">معالجة ملفات التأشيرات</h4>
-          <p class="text-xs text-slate-500 leading-relaxed">تحضير احترافي لملفات الفيزا السياحية، العائلية، وحجوزات الفنادق المؤكدة.</p>
+          <h4 class="font-extrabold text-brandSlate mb-2" data-i18n="srv3Title">معالجة ملفات التأشيرات</h4>
+          <p class="text-xs text-slate-500 leading-relaxed" data-i18n="srv3Desc">تحضير احترافي لملفات الفيزا السياحية، العائلية، وحجوزات الفنادق المؤكدة.</p>
         </div>
         <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100">
-          <div class="w-12 h-12 rounded-xl bg-teal-50 text-brandTeal flex items-center justify-center text-2xl mb-4">🌍</div>
-          <h4 class="font-extrabold text-brandSlate mb-2">رحلات منظمة</h4>
-          <p class="text-xs text-slate-500 leading-relaxed">برامج سياحية عائلية وشبابية نحو تركيا، تونس، دبي، ومصر بأسعار مدروسة.</p>
+          <div class="w-12 h-12 rounded-xl bg-teal-50 text-brandTeal flex items-center justify-center text-2xl mb-4">✈️</div>
+          <h4 class="font-extrabold text-brandSlate mb-2" data-i18n="srv4Title">تذاكر طيران ورحلات تركيا</h4>
+          <p class="text-xs text-slate-500 leading-relaxed" data-i18n="srv4Desc">برامج سياحية عائلية وشبابية نحو تركيا، تونس، ودبي بأفضل الأسعار.</p>
         </div>
       </div>
     </div>
@@ -155,35 +263,36 @@
   <section id="booking" class="py-16 px-4 max-w-4xl mx-auto">
     <div class="bg-white rounded-3xl shadow-xl border border-slate-100 p-6 sm:p-10">
       <div class="text-center mb-8">
-        <span class="text-brandTeal font-extrabold text-xs">تسجيل أولي مجاني</span>
-        <h3 class="text-2xl sm:text-3xl font-black text-brandSlate mt-1">احجز رحلتك أو اطلب عرض سعر</h3>
-        <p class="text-slate-500 text-xs sm:text-sm mt-2">اترك بياناتك وسيتصل بك مستشار السفر في وكالة الوثيق لتأكيد التفاصيل.</p>
+        <span class="text-brandTeal font-extrabold text-xs" data-i18n="bookSub">تسجيل أولي مجاني</span>
+        <h3 class="text-2xl sm:text-3xl font-black text-brandSlate mt-1" data-i18n="bookTitle">احجز رحلتك أو اطلب عرض سعر</h3>
+        <p class="text-slate-500 text-xs sm:text-sm mt-2" data-i18n="bookDesc">اترك بياناتك وسيتصل بك مستشار السفر في وكالة الوثيق لتأكيد التفاصيل.</p>
       </div>
 
       <form onsubmit="submitBooking(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">الاسم الكامل *</label>
-          <input type="text" name="fullName" required placeholder="مثال: محمد بن علي" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brandTeal">
+          <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblName">الاسم الكامل *</label>
+          <input type="text" name="fullName" required placeholder="محمد بن علي" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brandTeal">
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">رقم الهاتف (واتساب) *</label>
+          <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblPhone">رقم الهاتف (واتساب) *</label>
           <input type="tel" name="phone" required placeholder="05XX XX XX XX" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brandTeal">
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">نوع الرحلة / العرض المطلوب *</label>
-          <input type="text" id="bookingOfferInput" name="offerTitle" required placeholder="مثال: عمرة رمضان / رحلة إسطنبول" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brandTeal">
+          <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblOffer">نوع الرحلة / العرض المطلوب *</label>
+          <input type="text" id="bookingOfferInput" name="offerTitle" required placeholder="مكة والمدينة / تمنراست وتاغيت / تركيا" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brandTeal">
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">عدد المسافرين</label>
+          <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblPass">عدد المسافرين</label>
           <input type="number" name="passengers" min="1" value="1" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brandTeal">
         </div>
         <div class="sm:col-span-2">
-          <label class="block text-xs font-bold text-slate-700 mb-1">ملاحظات إضافية (تاريخ السفر المفضل، نوع الغرفة...)</label>
-          <textarea name="notes" rows="2" placeholder="اكتب أي تفاصيل إضافية هنا..." class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brandTeal"></textarea>
+          <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblNotes">ملاحظات إضافية</label>
+          <textarea name="notes" rows="2" placeholder="..." class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brandTeal"></textarea>
         </div>
         <div class="sm:col-span-2 pt-2">
-          <button type="submit" class="w-full bg-brandTeal hover:bg-brandTealDark text-white font-black py-3.5 rounded-xl shadow-lg transition">
-            إرسال طلب الحجز الآن
+          <button type="submit" class="w-full bg-brandTeal hover:bg-brandTealDark text-white font-black py-3.5 rounded-xl shadow-lg transition flex items-center justify-center gap-2">
+            <i class="ph-fill ph-whatsapp-logo text-lg"></i>
+            <span data-i18n="submitBook">إرسال طلب الحجز عبر واتساب</span>
           </button>
         </div>
       </form>
@@ -201,7 +310,6 @@
         <button type="button" onclick="closeAdminPanel()" class="bg-white/10 hover:bg-white/20 px-4 py-2 rounded-xl text-xs font-bold">إغلاق اللوحة ✕</button>
       </div>
 
-      <!-- نموذج إضافة عرض جديد -->
       <form onsubmit="adminAddOffer(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8 bg-white/5 p-5 rounded-2xl">
         <div>
           <label class="block text-xs text-slate-300 mb-1">عنوان العرض *</label>
@@ -228,7 +336,7 @@
           <input type="url" name="image" placeholder="https://i.ibb.co/..." class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white">
         </div>
         <div class="sm:col-span-2 lg:col-span-3">
-          <label class="block text-xs text-slate-300 mb-1">تفاصيل البرنامج (الفندق، الوجبات، النقل...)</label>
+          <label class="block text-xs text-slate-300 mb-1">تفاصيل البرنامج</label>
           <input type="text" name="details" placeholder="تذكرة طيران مباشرة + تأشيرة + نقل + فطور الصباح" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white">
         </div>
         <div class="sm:col-span-2 lg:col-span-3">
@@ -238,7 +346,6 @@
         </div>
       </form>
 
-      <!-- قائمة العروض الحالية للحذف -->
       <h4 class="font-bold text-sm text-slate-300 mb-3">العروض المنشورة حالياً:</h4>
       <div id="adminOffersList" class="space-y-2.5"></div>
     </div>
@@ -248,25 +355,25 @@
   <footer id="contact" class="bg-brandSlate text-white pt-14 pb-8 px-4">
     <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 pb-10 border-b border-white/10">
       <div>
-        <h4 class="text-lg font-black text-teal-300 mb-3">وكالة الوثيق للسياحة والأسفار</h4>
-        <p class="text-xs text-slate-300 leading-relaxed">
+        <h4 class="text-lg font-black text-teal-300 mb-3" data-i18n="brandName">وكالة الوثيق للسياحة والأسفار</h4>
+        <p class="text-xs text-slate-300 leading-relaxed" data-i18n="footerDesc">
           Alwathik Voyages Kouba — رفيقكم إلى البيت العتيق. نضع خبرتنا في خدمتكم لتنظيم رحلات العمرة والأسفار السياحية وحجز التذاكر بأعلى معايير الجودة والالتزام.
         </p>
       </div>
       <div>
-        <h4 class="text-sm font-extrabold text-white mb-3">معلومات التواصل</h4>
+        <h4 class="text-sm font-extrabold text-white mb-3" data-i18n="contactInfo">معلومات التواصل</h4>
         <ul class="space-y-2 text-xs text-slate-300">
-          <li>📍 العنوان: JOLIE VUE, Kouba, Algeria, 16005</li>
-          <li>📞 الهاتف: <a href="tel:0560030613" dir="ltr" class="text-teal-300 font-bold">0560 03 06 13</a></li>
-          <li>💬 واتساب: <a href="https://wa.me/213560030613" target="_blank" dir="ltr" class="text-teal-300 font-bold">+213 560 03 06 13</a></li>
-          <li>✉️ البريد: <a href="mailto:alwathikvoyages@yahoo.fr" class="hover:underline">alwathikvoyages@yahoo.fr</a></li>
+          <li>📍 JOLIE VUE, Kouba, Algeria, 16005</li>
+          <li>📞 <a href="tel:0560030613" dir="ltr" class="text-teal-300 font-bold">0560 03 06 13</a></li>
+          <li>💬 <a href="https://wa.me/213560030613" target="_blank" dir="ltr" class="text-teal-300 font-bold">+213 560 03 06 13</a></li>
+          <li>✉️ <a href="mailto:alwathikvoyages@yahoo.fr" class="hover:underline">alwathikvoyages@yahoo.fr</a></li>
         </ul>
       </div>
       <div>
-        <h4 class="text-sm font-extrabold text-white mb-3">تواصل معنا عبر منصاتنا</h4>
+        <h4 class="text-sm font-extrabold text-white mb-3" data-i18n="followUs">تواصل معنا عبر منصاتنا</h4>
         <div class="flex flex-col gap-2.5">
-          <a href="https://wa.me/213560030613" target="_blank" class="bg-brandTeal hover:bg-brandTealDark text-white text-center font-bold text-xs py-2.5 rounded-xl transition">
-            تحدث معنا عبر واتساب
+          <a href="https://wa.me/213560030613" target="_blank" class="bg-brandTeal hover:bg-brandTealDark text-white text-center font-bold text-xs py-2.5 rounded-xl transition" data-i18n="whatsappBtn">
+            واتساب مباشر
           </a>
           <a href="https://m.me/" target="_blank" class="bg-white/10 hover:bg-white/20 text-white text-center font-bold text-xs py-2.5 rounded-xl transition">
             Messenger: Alwathik Voyages Kouba
@@ -275,14 +382,233 @@
       </div>
     </div>
     <div class="text-center text-[11px] text-slate-400 pt-6">
-      © 2026 وكالة الوثيق للسياحة والأسفار (Alwathik Voyages Kouba) - جميع الحقوق محفوظة.
+      © 2026 وكالة الوثيق للسياحة والأسفار (Alwathik Voyages Kouba)
     </div>
   </footer>
 
-  <!-- السكربت الموحد والمحمي -->
+  <!-- السكربت الموحد -->
   <script>
     const AGENCY_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxPoMEqxGjRFpqEFZX-U7aQKic6lGEa3APbKYoTtW_dOBkIcHLqg73mUlA9aSWaJFZRNw/exec";
+    let currentLang = 'ar';
+    let orbitalIndex = 0;
+    let orbitalTimer = null;
 
+    /* الوجهات الثلاث في Orbital Switcher */
+    const ORBITAL_DESTINATIONS = [
+      {
+        id: 'tamanrasset',
+        img: 'https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=1200&q=85',
+        bigText: 'SAHARA ALGERIA',
+        ar: {
+          title: 'تمنراست وتاغيت',
+          badge: '01 / 03 • سياحة صحراوية',
+          desc: 'رحلات استكشافية منظمة إلى سحر الهقار وتاغيت، مع مبيت في المخيمات أو الفنادق ونقل مريح ومرافقة محلية.'
+        },
+        en: {
+          title: 'Tamanrasset & Taghit',
+          badge: '01 / 03 • Desert Tourism',
+          desc: 'Organized discovery trips to the magic of Hoggar and Taghit, including camps or hotels, transport, and local guides.'
+        }
+      },
+      {
+        id: 'makkah',
+        img: 'https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=1200&q=85',
+        bigText: 'MAKKAH & MADINAH',
+        ar: {
+          title: 'مكة والمدينة المنورة',
+          badge: '02 / 03 • رحلات العمرة',
+          desc: 'برامج عمرة متكاملة بفنادق قريبة من الحرمين الشريفين مع تأشيرة، طيران مباشر، وتأطير ديني وإداري شامل.'
+        },
+        en: {
+          title: 'Makkah & Madinah',
+          badge: '02 / 03 • Umrah Packages',
+          desc: 'Complete Umrah programs with hotels close to the Holy Mosques, visa, direct flights, and full guidance.'
+        }
+      },
+      {
+        id: 'turkey',
+        img: 'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=1200&q=85',
+        bigText: 'EXPLORE TURKEY',
+        ar: {
+          title: 'تركيا (إسطنبول)',
+          badge: '03 / 03 • رحلات دولية',
+          desc: 'برامج سياحية منظمة للعائلات والشباب نحو إسطنبول تشمل الطيران، الإقامة الفندقية، والجولات السياحية اليومية.'
+        },
+        en: {
+          title: 'Turkey (Istanbul)',
+          badge: '03 / 03 • International Trips',
+          desc: 'Organized family and youth tours to Istanbul including flights, hotel stays, and daily guided excursions.'
+        }
+      }
+    ];
+
+    /* قاموس الترجمة عربي / إنجليزي */
+    const I18N = {
+      ar: {
+        adminBtn: 'إدارة الوكالة',
+        brandName: 'وكالة الوثيق للسياحة والأسفار',
+        brandTagline: 'Alwathik Voyages • رفيقكم إلى البيت العتيق',
+        navOffers: 'عروض العمرة والرحلات',
+        navServices: 'خدماتنا',
+        navBooking: 'حجز سريع',
+        navContact: 'موقعنا وتواصل معنا',
+        whatsappBtn: 'واتساب مباشر',
+        bookViaWa: 'احجز عبر واتساب',
+        exploreOffers: 'تصفح كل العروض',
+        orbitHint: 'اضغط على أي وجهة للتبديل',
+        searchDest: 'الوجهة',
+        searchDate: 'تاريخ السفر',
+        searchGuests: 'عدد المسافرين',
+        searchType: 'نوع الرحلة',
+        searchBtn: 'اطلب عرض سعر',
+        offersSub: 'برامجنا المختارة',
+        offersTitle: 'أحدث عروض العمرة والرحلات',
+        filterAll: 'الكل',
+        filterUmrah: 'عمرة',
+        filterTour: 'رحلات سياحية',
+        filterVisa: 'تأشيرات وتذاكر',
+        whyTitle: 'لماذا تختار وكالة الوثيق؟',
+        whyDesc: 'خبرة ميدانية ومرافقة مستمرة من لحظة التسجيل حتى العودة إلى أرض الوطن.',
+        srv1Title: 'عمرة بمرافقة شاملة',
+        srv1Desc: 'فنادق مختارة بعناية في مكة والمدينة مع تأطير ديني وإداري طوال الرحلة.',
+        srv2Title: 'سياحة صحراوية (تمنراست وتاغيت)',
+        srv2Desc: 'برامج استكشافية منظمة في صحراء الجزائر الساحرة مع إقامة ومواصلات مريحة.',
+        srv3Title: 'معالجة ملفات التأشيرات',
+        srv3Desc: 'تحضير احترافي لملفات الفيزا السياحية، العائلية، وحجوزات الفنادق المؤكدة.',
+        srv4Title: 'تذاكر طيران ورحلات تركيا',
+        srv4Desc: 'برامج سياحية عائلية وشبابية نحو تركيا، تونس، ودبي بأفضل الأسعار.',
+        bookSub: 'تسجيل أولي مجاني',
+        bookTitle: 'احجز رحلتك أو اطلب عرض سعر',
+        bookDesc: 'اترك بياناتك وسيتصل بك مستشار السفر في وكالة الوثيق لتأكيد التفاصيل.',
+        lblName: 'الاسم الكامل *',
+        lblPhone: 'رقم الهاتف (واتساب) *',
+        lblOffer: 'نوع الرحلة / العرض المطلوب *',
+        lblPass: 'عدد المسافرين',
+        lblNotes: 'ملاحظات إضافية',
+        submitBook: 'إرسال طلب الحجز عبر واتساب',
+        footerDesc: 'Alwathik Voyages Kouba — رفيقكم إلى البيت العتيق. نضع خبرتنا في خدمتكم لتنظيم رحلات العمرة والأسفار السياحية وحجز التذاكر بأعلى معايير الجودة والالتزام.',
+        contactInfo: 'معلومات التواصل',
+        followUs: 'تواصل معنا عبر منصاتنا'
+      },
+      en: {
+        adminBtn: 'Admin',
+        brandName: 'Alwathik Voyages',
+        brandTagline: 'Kouba, Algiers • Travel & Umrah Agency',
+        navOffers: 'Offers & Umrah',
+        navServices: 'Services',
+        navBooking: 'Quick Booking',
+        navContact: 'Contact',
+        whatsappBtn: 'WhatsApp',
+        bookViaWa: 'Book via WhatsApp',
+        exploreOffers: 'View All Offers',
+        orbitHint: 'Click any destination to switch',
+        searchDest: 'Destination',
+        searchDate: 'Travel Date',
+        searchGuests: 'Travelers',
+        searchType: 'Trip Type',
+        searchBtn: 'Request Quote',
+        offersSub: 'OUR PROGRAMS',
+        offersTitle: 'Latest Umrah & Travel Offers',
+        filterAll: 'All',
+        filterUmrah: 'Umrah',
+        filterTour: 'Tours',
+        filterVisa: 'Visas & Flights',
+        whyTitle: 'Why Choose Alwathik Voyages?',
+        whyDesc: 'Trusted experience and continuous guidance from registration until your safe return.',
+        srv1Title: 'Guided Umrah Packages',
+        srv1Desc: 'Carefully selected hotels in Makkah and Madinah with full religious and admin support.',
+        srv2Title: 'Desert Tours (Tamanrasset & Taghit)',
+        srv2Desc: 'Organized discovery trips in the Algerian Sahara with comfortable stays and transport.',
+        srv3Title: 'Visa Processing',
+        srv3Desc: 'Professional handling of tourist visas, travel insurance, and confirmed hotel bookings.',
+        srv4Title: 'Flights & Turkey Trips',
+        srv4Desc: 'Family and group tours to Turkey, Tunisia, and Dubai at competitive prices.',
+        bookSub: 'FREE INITIAL REGISTRATION',
+        bookTitle: 'Book Your Trip or Request a Quote',
+        bookDesc: 'Leave your details and our travel advisor will contact you directly on WhatsApp.',
+        lblName: 'Full Name *',
+        lblPhone: 'Phone Number (WhatsApp) *',
+        lblOffer: 'Requested Trip / Offer *',
+        lblPass: 'Number of Travelers',
+        lblNotes: 'Additional Notes',
+        submitBook: 'Send Booking Request via WhatsApp',
+        footerDesc: 'Alwathik Voyages Kouba — Your trusted partner for Umrah, Algerian Sahara trips, flights, and international tours.',
+        contactInfo: 'Contact Information',
+        followUs: 'Connect With Us'
+      }
+    };
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'ar' ? 'en' : 'ar';
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('langToggleBtn').textContent = currentLang === 'ar' ? 'EN' : 'عربي';
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (I18N[currentLang][key]) el.textContent = I18N[currentLang][key];
+      });
+
+      renderOrbital();
+    }
+
+    function renderOrbital() {
+      const dest = ORBITAL_DESTINATIONS[orbitalIndex];
+      const text = dest[currentLang];
+
+      document.getElementById('orbitalBg').style.backgroundImage = `url('${dest.img}')`;
+      document.getElementById('orbitalMainImg').src = dest.img;
+      document.getElementById('giantBgText').textContent = dest.bigText;
+      document.getElementById('orbitalBadge').textContent = `✨ ${text.badge}`;
+      document.getElementById('orbitalTitle').textContent = text.title;
+      document.getElementById('orbitalDesc').textContent = text.desc;
+
+      document.getElementById('orbitalWaBtn').onclick = () => {
+        const msg = currentLang === 'ar'
+          ? `السلام عليكم وكالة الوثيق، أرغب في الاستفسار عن رحلة: ${text.title}`
+          : `Hello Alwathik Voyages, I would like to inquire about: ${text.title}`;
+        window.open(`https://wa.me/213560030613?text=${encodeURIComponent(msg)}`, '_blank');
+      };
+
+      // رسم الدوائر الثلاث على المدار
+      const positions = [
+        'top-0 left-1/2 -translate-x-1/2 -translate-y-1/2',
+        'bottom-4 left-2',
+        'bottom-4 right-2'
+      ];
+      const dotsContainer = document.getElementById('orbitalDots');
+      dotsContainer.innerHTML = ORBITAL_DESTINATIONS.map((d, i) => `
+        <button type="button" onclick="setOrbital(${i})" title="${d[currentLang].title}"
+                class="orbit-dot ${positions[i]} ${i === orbitalIndex ? 'active' : 'opacity-80 hover:opacity-100'} absolute w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden border-2 border-white/70 shadow-lg bg-slate-900">
+          <img src="${d.img}" alt="${d[currentLang].title}" class="w-full h-full object-cover">
+        </button>
+      `).join('');
+    }
+
+    function setOrbital(i) {
+      orbitalIndex = i;
+      renderOrbital();
+      clearInterval(orbitalTimer);
+      orbitalTimer = setInterval(() => {
+        orbitalIndex = (orbitalIndex + 1) % ORBITAL_DESTINATIONS.length;
+        renderOrbital();
+      }, 5000);
+    }
+
+    function handleQuickHeroSearch(e) {
+      e.preventDefault();
+      const dest = document.getElementById('heroSearchDest').value;
+      const date = document.getElementById('heroSearchDate').value || 'غير محدد';
+      const guests = document.getElementById('heroSearchGuests').value;
+      const type = document.getElementById('heroSearchType').value;
+
+      const msg = currentLang === 'ar'
+        ? `السلام عليكم وكالة الوثيق، أريد عرض سعر:\n- الوجهة: ${dest}\n- النوع: ${type}\n- التاريخ: ${date}\n- المسافرون: ${guests}`
+        : `Hello Alwathik Voyages, I need a quote:\n- Destination: ${dest}\n- Type: ${type}\n- Date: ${date}\n- Travelers: ${guests}`;
+      window.open(`https://wa.me/213560030613?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    /* بيانات العروض الشبكية (مرتبطة بـ Google Sheets) */
     let allOffers = [
       {
         id: "demo-1",
@@ -304,12 +630,12 @@
       },
       {
         id: "demo-3",
-        title: "ملفات التأشيرة وحجز الفنادق المؤكد",
-        category: "تأشيرات",
-        price: "حسب الوجهة",
-        duration: "معالجة سريعة",
-        details: "حجز مواعيد الفيزا + تأمين السفر + حجز فندقي وتذكرة طيران ذهاب وإياب",
-        image: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=80"
+        title: "تمنراست وتاغيت - جولة صحراوية",
+        category: "سياحة",
+        price: "68,000 دج",
+        duration: "5 أيام / 4 ليالٍ",
+        details: "اكتشاف الهقار وتاغيت + إقامة مريحة + وجبات تقليدية + نقل ومرافق محلي",
+        image: "https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=900&q=80"
       }
     ];
 
@@ -416,7 +742,6 @@
         } catch (err) {}
       }
 
-      alert("تم تسجيل طلبك بنجاح! سيتم تحويلك الآن إلى واتساب الوكالة لتأكيد الحجز.");
       const msg = encodeURIComponent(`السلام عليكم وكالة الوثيق، أرغب في حجز:\n- العرض: ${offerTitle}\n- الاسم: ${fullName}\n- الهاتف: ${phone}\n- عدد المسافرين: ${passengers}`);
       window.open(`https://wa.me/213560030613?text=${msg}`, '_blank');
       form.reset();
@@ -508,6 +833,11 @@
 
     window.addEventListener('hashchange', checkAdminHash);
     window.addEventListener('DOMContentLoaded', () => {
+      renderOrbital();
+      orbitalTimer = setInterval(() => {
+        orbitalIndex = (orbitalIndex + 1) % ORBITAL_DESTINATIONS.length;
+        renderOrbital();
+      }, 5000);
       renderOffers();
       checkAdminHash();
       loadOffersFromSheet();
